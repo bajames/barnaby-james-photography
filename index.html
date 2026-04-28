@@ -14,13 +14,13 @@
 
   <!-- NAV -->
   <nav id="nav">
-    <a href="#" class="nav-logo">Barnaby James</a>
+    <a href="index.html" class="nav-logo">Barnaby James</a>
     <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#work" onclick="closeMenu()">Work</a></li>
-      <li><a href="#prints" onclick="closeMenu()">Prints</a></li>
+      <li><a href="prints.html" onclick="closeMenu()">Prints</a></li>
       <li><a href="#about" onclick="closeMenu()">About</a></li>
       <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
       <li><a href="https://www.instagram.com/bajames" target="_blank" rel="noopener" onclick="closeMenu()">Instagram</a></li>
@@ -75,6 +75,23 @@
     </blockquote>
   </div>
 
+  <!-- PRINTS CTA -->
+  <section class="prints-cta-section">
+    <div class="prints-cta-inner">
+      <div class="prints-cta-imgs">
+        <img src="photos/photo-010.jpg" alt="Fine art print" loading="lazy" />
+        <img src="photos/photo-030.jpg" alt="Fine art print" loading="lazy" />
+        <img src="photos/photo-050.jpg" alt="Fine art print" loading="lazy" />
+      </div>
+      <div class="prints-cta-text">
+        <p class="section-eyebrow">Fine Art Prints</p>
+        <h2 class="prints-cta-title">Own a piece<br>of the journey.</h2>
+        <p class="prints-cta-body">Archival pigment prints on Hahnemühle fine art paper. Signed, numbered, and shipped worldwide. Starting from $45.</p>
+        <a href="prints.html" class="btn-primary">Shop Prints</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="about" class="section about-section">
     <div class="about-grid">
@@ -113,83 +130,6 @@
     </div>
   </section>
 
-  <!-- PRINTS -->
-  <section id="prints" class="section prints-section">
-    <div class="section-header">
-      <h2 class="section-title">Prints</h2>
-      <p class="section-subtitle">Archival pigment prints on Hahnemühle fine art paper. Each print is signed, numbered, and shipped in a protective tube.</p>
-    </div>
-
-    <div class="prints-grid" id="printsGrid">
-      <!-- populated by script.js -->
-    </div>
-
-    <div class="prints-sizes">
-      <h3>Available sizes</h3>
-      <table class="size-table">
-        <thead><tr><th>Size</th><th>Edition</th><th>Price</th></tr></thead>
-        <tbody>
-          <tr><td>5 × 7 in</td><td>Open</td><td>$45</td></tr>
-          <tr><td>8 × 10 in</td><td>Open</td><td>$85</td></tr>
-          <tr><td>12 × 16 in</td><td>50</td><td>$150</td></tr>
-          <tr><td>16 × 20 in</td><td>25</td><td>$220</td></tr>
-          <tr><td>20 × 30 in</td><td>10</td><td>$320</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ORDER MODAL -->
-  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-label="Order a print">
-    <div class="modal-inner">
-      <button class="modal-close" onclick="closeOrderModal()" aria-label="Close">&times;</button>
-      <div class="modal-layout">
-        <div class="modal-preview">
-          <img id="modalPhoto" src="" alt="Selected print" />
-          <p id="modalPhotoLabel" class="modal-photo-label"></p>
-        </div>
-        <div class="modal-form-wrap">
-          <h2 class="modal-title">Order a Print</h2>
-          <p class="modal-note">Submit your order and I'll reply within 24 hours with a payment link.</p>
-          <!-- Replace YOUR_FORM_ID with your Formspree form ID from formspree.io -->
-          <form class="contact-form" id="orderForm"
-                action="https://formspree.io/f/mjgjqeej"
-                method="POST">
-            <input type="hidden" name="_subject" value="Print Order" />
-            <input type="hidden" name="photo" id="orderPhotoInput" />
-            <div class="form-row">
-              <div class="form-group">
-                <label for="orderName">Name</label>
-                <input type="text" id="orderName" name="name" required placeholder="Your name" />
-              </div>
-              <div class="form-group">
-                <label for="orderEmail">Email</label>
-                <input type="email" id="orderEmail" name="email" required placeholder="your@email.com" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="orderSize">Size</label>
-              <select id="orderSize" name="size" required>
-                <option value="">Choose a size…</option>
-                <option value="5×7 in — $45">5 × 7 in — $45</option>
-                <option value="8×10 in — $85">8 × 10 in — $85</option>
-                <option value="12×16 in — $150">12 × 16 in — $150</option>
-                <option value="16×20 in — $220">16 × 20 in — $220</option>
-                <option value="20×30 in — $320">20 × 30 in — $320</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="orderNotes">Notes <span style="font-style:italic;font-weight:300">(optional)</span></label>
-              <textarea id="orderNotes" name="notes" rows="3" placeholder="Special framing requests, gift messages, etc."></textarea>
-            </div>
-            <button type="submit" class="btn-primary">Place Order</button>
-            <p class="form-success" id="orderSuccess">Order received — I'll be in touch within 24 hours.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- CONTACT -->
   <section id="contact" class="section contact-section">
     <div class="contact-inner">
@@ -221,7 +161,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
-      <a href="#top" class="footer-logo">Barnaby James Photography</a>
+      <a href="index.html" class="footer-logo">Barnaby James Photography</a>
       <div class="footer-links">
         <a href="https://www.instagram.com/bajames" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
