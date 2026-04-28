@@ -387,44 +387,190 @@ a   { color: inherit; text-decoration: none; }
   color: var(--accent);
 }
 
-/* ── SERVICES ────────────────────────────────────────────── */
-.services-section {
+/* ── PRINTS ──────────────────────────────────────────────── */
+.prints-section {
   background: var(--off-black);
   border-top: 1px solid var(--mid);
 }
-.services-grid {
+
+.prints-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2px;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  max-width: 1400px;
+  margin: 0 auto 4rem;
 }
-.service-card {
-  padding: 3rem 2.5rem;
-  border: 1px solid var(--mid);
-  transition: border-color var(--transition), background var(--transition);
+
+.print-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--dark);
+  aspect-ratio: 1;
 }
-.service-card:hover {
-  border-color: var(--accent);
-  background: rgba(201, 169, 110, 0.04);
+.print-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
 }
-.service-icon {
-  width: 44px; height: 44px;
-  margin-bottom: 1.5rem;
-  color: var(--accent);
+.print-card:hover img { transform: scale(1.04); }
+
+.print-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
 }
-.service-icon svg { width: 100%; height: 100%; }
-.service-card h3 {
+.print-card:hover .print-card-overlay { opacity: 1; }
+
+.print-card-label {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
+  font-size: 1.1rem;
   color: var(--white);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.35rem;
 }
-.service-card p {
+.print-card-from {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.print-card-btn {
+  display: inline-block;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background var(--transition), color var(--transition);
+  align-self: flex-start;
+}
+.print-card-btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.prints-sizes {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+.prints-sizes h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 0.85rem;
+}
+.size-table th,
+.size-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--mid);
+  text-align: left;
+  color: var(--light);
+}
+.size-table th {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  line-height: 1.75;
+}
+.size-table td:last-child,
+.size-table th:last-child { text-align: right; color: var(--accent); }
+
+/* ── ORDER MODAL ─────────────────────────────────────────── */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+.modal.open { display: flex; }
+
+.modal-inner {
+  position: relative;
+  background: var(--dark);
+  border: 1px solid var(--mid);
+  max-width: 860px;
+  width: 100%;
+  padding: 3rem;
+}
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--transition);
+}
+.modal-close:hover { color: var(--white); }
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.modal-preview img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+.modal-photo-label {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.modal-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .modal-layout { grid-template-columns: 1fr; }
+  .modal-preview { display: none; }
+  .modal-inner { padding: 2rem 1.25rem; }
+  .prints-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .prints-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ── CONTACT ─────────────────────────────────────────────── */

@@ -36,6 +36,84 @@ const PHOTOS = [
   gallery.appendChild(frag);
 })();
 
+// ── Featured prints ──────────────────────────────────────────
+// Edit this list to choose which photos appear in the Prints shop.
+const FEATURED_PRINTS = [
+  { file: 'photos/photo-01.jpg',  label: 'No. 1'  },
+  { file: 'photos/photo-010.jpg', label: 'No. 10' },
+  { file: 'photos/photo-020.jpg', label: 'No. 20' },
+  { file: 'photos/photo-030.jpg', label: 'No. 30' },
+  { file: 'photos/photo-040.jpg', label: 'No. 40' },
+  { file: 'photos/photo-050.jpg', label: 'No. 50' },
+];
+
+(function buildPrints() {
+  const grid = document.getElementById('printsGrid');
+  const frag = document.createDocumentFragment();
+
+  FEATURED_PRINTS.forEach(({ file, label }) => {
+    const card = document.createElement('div');
+    card.className = 'print-card';
+
+    const img = document.createElement('img');
+    img.src     = file;
+    img.alt     = label;
+    img.loading = 'lazy';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'print-card-overlay';
+    overlay.innerHTML = `
+      <p class="print-card-label">${label}</p>
+      <p class="print-card-from">From $45</p>
+      <button class="print-card-btn">Order Print</button>
+    `;
+    overlay.querySelector('button').addEventListener('click', e => {
+      e.stopPropagation();
+      openOrderModal(file, label);
+    });
+    card.addEventListener('click', () => openOrderModal(file, label));
+
+    card.append(img, overlay);
+    frag.appendChild(card);
+  });
+
+  grid.appendChild(frag);
+})();
+
+// ── Order modal ──────────────────────────────────────────────
+function openOrderModal(photoSrc, photoLabel) {
+  document.getElementById('modalPhoto').src        = photoSrc;
+  document.getElementById('modalPhoto').alt        = photoLabel;
+  document.getElementById('modalPhotoLabel').textContent = photoLabel;
+  document.getElementById('orderPhotoInput').value = photoLabel;
+  document.getElementById('orderModal').classList.add('open');
+  document.addEventListener('keydown', modalKeyHandler);
+}
+
+function closeOrderModal() {
+  document.getElementById('orderModal').classList.remove('open');
+  document.removeEventListener('keydown', modalKeyHandler);
+}
+
+function modalKeyHandler(e) {
+  if (e.key === 'Escape') closeOrderModal();
+}
+
+document.getElementById('orderModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeOrderModal();
+});
+
+document.getElementById('orderForm').addEventListener('submit', e => {
+  const action = e.target.action;
+  if (action.includes('YOUR_FORM_ID')) {
+    e.preventDefault();
+    document.getElementById('orderSuccess').classList.add('visible');
+    e.target.reset();
+    setTimeout(() => document.getElementById('orderSuccess').classList.remove('visible'), 5000);
+  }
+  // If a real Formspree ID is set, the form submits normally
+});
+
 // ── Nav scroll effect ────────────────────────────────────────
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
