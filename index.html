@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barnaby James Photography</title>
+  <meta name="description" content="Barnaby James Photography — capturing the world through light, shadow, and story." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Barnaby James</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#work" onclick="closeMenu()">Work</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      <li><a href="https://www.instagram.com/bajames" target="_blank" rel="noopener" onclick="closeMenu()">Instagram</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="photos/hero.jpg" alt="Hero photograph" class="hero-img" onerror="this.parentElement.classList.add('hero-placeholder')" />
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Barnaby James Photography</p>
+      <h1 class="hero-title">Light.<br>Moment.<br>Story.</h1>
+      <a href="#work" class="hero-cta">View Work</a>
+    </div>
+    <a href="#work" class="hero-scroll" aria-label="Scroll down">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- GALLERY -->
+  <section id="work" class="section gallery-section">
+    <div class="section-header">
+      <h2 class="section-title">Selected Work</h2>
+      <p class="section-subtitle">63 photographs from around the world.</p>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <!-- populated by script.js -->
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+      <button class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <button class="lb-prev" onclick="lbPrev()" aria-label="Previous">&#8249;</button>
+      <button class="lb-next" onclick="lbNext()" aria-label="Next">&#8250;</button>
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="" alt="" />
+        <p id="lb-caption" class="lb-caption"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DIVIDER QUOTE -->
+  <div class="pullquote">
+    <blockquote>
+      "Photography is the art of frozen time — the ability to store emotion and feelings within a frame."
+    </blockquote>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about-section">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="photos/about.jpg" alt="Barnaby James" class="about-img"
+             onerror="this.src='https://picsum.photos/seed/bjabout/800/1000'" />
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">About</p>
+        <h2 class="about-title">Barnaby James</h2>
+        <p>
+          I'm a photographer based wherever the light takes me. My work spans landscape, portrait,
+          street, and nature — drawn together by a fascination with the quiet moments that pass
+          unnoticed, and the extraordinary ones hiding inside the ordinary.
+        </p>
+        <p>
+          Available for commissioned projects, editorial assignments, and fine-art print sales.
+          Follow the journey on <a href="https://www.instagram.com/bajames" target="_blank" rel="noopener">Instagram</a>.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Years shooting</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Frames exposed</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn-outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section">
+    <div class="section-header">
+      <h2 class="section-title">Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="4" y="8" width="32" height="24" rx="2"/>
+            <circle cx="20" cy="20" r="6"/>
+            <circle cx="31" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Editorial &amp; Commercial</h3>
+        <p>Magazine spreads, brand campaigns, and product photography with a distinctive visual voice.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M8 32 L20 8 L32 32"/>
+            <path d="M13 22 h14"/>
+          </svg>
+        </div>
+        <h3>Fine Art Prints</h3>
+        <p>Museum-quality archival prints available in limited editions. Each print is signed and numbered.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="20" cy="16" r="7"/>
+            <path d="M8 34c0-6.627 5.373-12 12-12s12 5.373 12 12"/>
+          </svg>
+        </div>
+        <h3>Portrait Sessions</h3>
+        <p>Individuals, families, and executive portraits — authentic, timeless, and beautifully lit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M20 6 L20 34 M6 20 L34 20"/>
+            <path d="M10 10 L30 30 M30 10 L10 30" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <h3>Workshops</h3>
+        <p>Small-group photography workshops in the field — composition, light, and creative vision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="contact-inner">
+      <div class="section-header">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">For bookings, print inquiries, or just to say hello.</p>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">Select a topic…</option>
+            <option value="editorial">Editorial / Commercial</option>
+            <option value="print">Fine Art Print</option>
+            <option value="portrait">Portrait Session</option>
+            <option value="workshop">Workshop</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send Message</button>
+        <p class="form-success" id="formSuccess">Thanks! I'll be in touch soon.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#top" class="footer-logo">Barnaby James Photography</a>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/bajames" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Barnaby James Photography. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
