@@ -103,15 +103,11 @@ document.getElementById('orderModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeOrderModal();
 });
 
-document.getElementById('orderForm').addEventListener('submit', e => {
-  const action = e.target.action;
-  if (action.includes('YOUR_FORM_ID')) {
-    e.preventDefault();
+document.getElementById('orderForm').addEventListener('submit', () => {
+  setTimeout(() => {
     document.getElementById('orderSuccess').classList.add('visible');
-    e.target.reset();
-    setTimeout(() => document.getElementById('orderSuccess').classList.remove('visible'), 5000);
-  }
-  // If a real Formspree ID is set, the form submits normally
+    document.getElementById('orderForm').reset();
+  }, 300);
 });
 
 // ── Nav scroll effect ────────────────────────────────────────
