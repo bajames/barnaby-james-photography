@@ -20,6 +20,11 @@ const FEATURED_PRINTS = [
 ];
 
 // ── Build gallery (index.html only) ─────────────────────────
+for (let i = PHOTOS.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [PHOTOS[i], PHOTOS[j]] = [PHOTOS[j], PHOTOS[i]];
+}
+
 const galleryEl = document.getElementById('gallery');
 if (galleryEl) {
   const frag = document.createDocumentFragment();
