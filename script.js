@@ -34,7 +34,7 @@ if (galleryEl) {
     item.dataset.index = i;
 
     const img = document.createElement('img');
-    img.src     = src;
+    img.src     = src.replace('photos/', 'photos/thumbs/');
     img.alt     = `Photograph ${i + 1}`;
     img.loading = i < 12 ? 'eager' : 'lazy';
     img.decoding = 'async';
